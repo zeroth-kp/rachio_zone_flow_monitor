@@ -1,0 +1,47 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Rachio Zone Flow Monitor",
+        "description": "Adds informational per-zone attributed-gallons sensors for one Rachio controller, estimated from a whole-house water meter's hourly statistic.",
+        "data": {
+          "controller_device_id": "Rachio controller",
+          "water_statistic_id": "Hourly water statistic"
+        },
+        "data_description": {
+          "controller_device_id": "The controller whose zone and schedule switches to track.",
+          "water_statistic_id": "A cumulative water statistic with hourly rows, in gallons (for example the Sensus Analytics daily-usage sensor)."
+        }
+      },
+      "schedules": {
+        "title": "Schedule zones",
+        "description": "Pick the zones each schedule runs. The suggestions come from the last few days of switch history; schedules that haven't run recently start empty. Schedules left empty are not tracked.\n\n{schedules}\n\n**Low-flow zones**: drip or bubbler zones that use less water than the meter can resolve. Their estimates are marked `reliable: false`.",
+        "data": {
+          "unreliable_zones": "Low-flow zones"
+        }
+      }
+    },
+    "error": {
+      "no_zones": "No zone switches were found for this device. Pick a Rachio controller with at least one enabled zone.",
+      "no_schedules": "No schedule switches were found for this controller."
+    },
+    "abort": {
+      "already_configured": "This controller is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Schedule zones",
+        "description": "Pick the zones each schedule runs. Schedules left empty are not tracked.\n\n{schedules}\n\n**Low-flow zones**: drip or bubbler zones that use less water than the meter can resolve. Their estimates are marked `reliable: false`.",
+        "data": {
+          "unreliable_zones": "Low-flow zones",
+          "water_statistic_id": "Hourly water statistic"
+        }
+      }
+    },
+    "abort": {
+      "controller_missing": "The Rachio controller for this entry has no zone switches any more. Check that the Rachio integration is loaded."
+    }
+  }
+}

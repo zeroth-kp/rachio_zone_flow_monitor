@@ -1,0 +1,13 @@
+{
+  "domain": "rachio_zone_flow_monitor",
+  "name": "Rachio Zone Flow Monitor",
+  "after_dependencies": ["rachio"],
+  "codeowners": ["@zeroth-kp"],
+  "config_flow": true,
+  "dependencies": ["recorder"],
+  "documentation": "https://github.com/zeroth-kp/rachio_zone_flow_monitor",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/zeroth-kp/rachio_zone_flow_monitor/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}
