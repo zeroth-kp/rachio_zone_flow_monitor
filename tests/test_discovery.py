@@ -61,3 +61,19 @@ def test_infer_schedule_zones_from_events() -> None:
     ]
     mapping = infer_schedule_zones_from_events(events, ["switch.morning", "switch.drip"], zones)
     assert mapping == {"switch.morning": {2, 3}, "switch.drip": {1}}
+
+
+async def test_find_controllers_ignores_other_devices(
+    hass: HomeAssistant, enable_custom_integrations, rachio_controller
+) -> None:
+    """Devices without Rachio zone switches, including ones with legacy
+    three-part identifiers, are skipped."""
+    from homeassistant.helpers import device_registry as dr
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    other = MockConfigEntry(domain="other")
+    other.add_to_hass(hass)
+    dr.async_get(hass).async_get_or_create(
+        config_entry_id=other.entry_id, identifiers={("other", "a", "b")}, name="Legacy"
+    )
+    assert find_controllers(hass) == [rachio_controller]

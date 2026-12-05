@@ -17,7 +17,6 @@ from datetime import datetime
 from homeassistant.components.recorder import get_instance
 from homeassistant.components.recorder.history import get_significant_states
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
 from .const import RACHIO_DOMAIN, RACHIO_ZONE_NUMBER_ATTR
@@ -77,14 +76,18 @@ def discover_controller_switches(hass: HomeAssistant, device_id: str) -> Control
 
 
 def find_controllers(hass: HomeAssistant) -> list[str]:
-    """Return the device ids of Rachio devices that have zone switches."""
-    dev_reg = dr.async_get(hass)
-    controllers = []
-    for device in dev_reg.devices.values():
-        if not any(domain == RACHIO_DOMAIN for domain, _ in device.identifiers):
-            continue
-        if discover_controller_switches(hass, device.id).zones:
-            controllers.append(device.id)
+    """Return the device ids of Rachio devices that have enabled zone switches."""
+    controllers: list[str] = []
+    for entry in er.async_get(hass).entities.values():
+        if (
+            entry.domain == "switch"
+            and entry.platform == RACHIO_DOMAIN
+            and not entry.disabled_by
+            and entry.device_id
+            and "-zone-" in (entry.unique_id or "")
+            and entry.device_id not in controllers
+        ):
+            controllers.append(entry.device_id)
     return controllers
 
 
