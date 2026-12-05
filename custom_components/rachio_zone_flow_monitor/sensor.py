@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import logging
 
-from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
+from homeassistant.components.sensor import SensorEntity, SensorStateClass
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import DeviceInfo
@@ -40,7 +40,9 @@ async def async_setup_entry(
 class ZoneAttributedGallonsSensor(CoordinatorEntity, SensorEntity):
     """Estimated gallons used by one zone in its most recent schedule-run."""
 
-    _attr_device_class = SensorDeviceClass.WATER
+    # A per-run estimate, not a meter total: HA only allows the water device
+    # class with total/total_increasing, and those would chart it as a running
+    # sum. Measurement without a device class keeps long-term statistics.
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_native_unit_of_measurement = "gal"
     _attr_icon = "mdi:sprinkler-variant"

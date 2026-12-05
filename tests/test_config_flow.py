@@ -99,6 +99,9 @@ async def test_options_flow_updates_mapping(
     assert len([s for s in states if s.startswith("sensor.rachio_zone_flow_monitor_zone_")]) == 3
     state = hass.states.get("sensor.rachio_zone_flow_monitor_zone_1_last_attributed_gallons")
     assert state.attributes["reliable"] is False
+    assert "device_class" not in state.attributes
+    assert state.attributes["state_class"] == "measurement"
+    assert state.attributes["unit_of_measurement"] == "gal"
 
 
 async def test_migrate_v1_keeps_entity_ids(
